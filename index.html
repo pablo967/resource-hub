@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resource Hub — Encuentra cualquier documento al instante</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0b0b;--bg2:#131313;--bg3:#1a1a1a;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#f0ede8;--text2:#8a8680;--text3:#484542;
+  --accent:#e8953a;--accent2:#ffd09a;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(11,11,11,0.9);backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--text)}
+.logo-icon{width:28px;height:28px;background:var(--text);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.btn-ghost{padding:.45rem .9rem;font-size:.83rem;font-family:'DM Sans',sans-serif;color:var(--text2);background:none;border:none;cursor:pointer;transition:color .2s}
+.btn-ghost:hover{color:var(--text)}
+.btn-nav{padding:.45rem 1.1rem;font-size:.83rem;font-family:'DM Sans',sans-serif;background:var(--text);color:var(--bg);border:none;border-radius:6px;cursor:pointer;font-weight:500;transition:opacity .2s}
+.btn-nav:hover{opacity:.85}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(232,149,58,.07) 0%,transparent 65%);top:40%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .85rem;border:1px solid rgba(232,149,58,.25);border-radius:999px;font-size:.75rem;color:var(--accent2);margin-bottom:2rem;font-weight:500}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Fraunces',serif;font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:300;line-height:1.08;letter-spacing:-.03em;max-width:780px;margin-bottom:1.5rem}
+h1 em{font-style:italic;color:var(--accent2)}
+.hero-sub{font-size:1.05rem;color:var(--text2);max-width:500px;margin-bottom:2.5rem;line-height:1.75;font-weight:300}
+.hero-ctas{display:flex;gap:1rem;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;justify-content:center}
+.btn-primary-lg{padding:.85rem 2rem;font-size:.95rem;font-family:'DM Sans',sans-serif;background:var(--text);color:var(--bg);border:none;border-radius:8px;cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:.5rem;transition:opacity .2s}
+.btn-primary-lg:hover{opacity:.85}
+.btn-outline-lg{padding:.85rem 2rem;font-size:.95rem;font-family:'DM Sans',sans-serif;background:none;color:var(--text2);border:1px solid var(--border2);border-radius:8px;cursor:pointer;font-weight:300;transition:color .2s,border-color .2s}
+.btn-outline-lg:hover{color:var(--text);border-color:rgba(255,255,255,.22)}
+.hero-note{font-size:.78rem;color:var(--text3);margin-bottom:3.5rem}
+
+/* SEARCH DEMO */
+.search-demo{width:100%;max-width:680px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:left}
+.search-bar{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--border)}
+.search-bar input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:400}
+.search-bar input::placeholder{color:var(--text3)}
+.search-count{font-size:.73rem;color:var(--accent);font-weight:500;white-space:nowrap}
+.results-list{padding:.9rem;display:flex;flex-direction:column;gap:.7rem}
+.result-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem}
+.result-top{display:flex;align-items:center;gap:.55rem;margin-bottom:.45rem}
+.type-badge{font-size:.65rem;font-weight:600;padding:.18rem .45rem;border-radius:4px;letter-spacing:.05em;text-transform:uppercase}
+.type-pdf{background:rgba(229,57,53,.12);color:#ff8a80}
+.type-sheet{background:rgba(76,175,80,.12);color:#a5d6a7}
+.type-doc{background:rgba(33,150,243,.12);color:#90caf9}
+.result-title{font-size:.85rem;font-weight:500;color:var(--text)}
+.match-badges{display:flex;gap:.35rem;margin-bottom:.45rem}
+.match-badge{font-size:.64rem;font-weight:600;padding:.15rem .45rem;border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
+.match-nombre{background:rgba(33,150,243,.14);color:#64b5f6}
+.match-contenido{background:rgba(149,117,205,.14);color:#ce93d8}
+.result-snippet{font-size:.76rem;color:var(--text2);line-height:1.65;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:5px;padding:.45rem .7rem}
+mark{background:rgba(232,149,58,.22);color:var(--accent2);border-radius:2px;padding:0 1px}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--border);margin:0}
+
+/* SECTIONS */
+.section{padding:5.5rem 2rem;max-width:1080px;margin:0 auto}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+h2{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:300;line-height:1.15;letter-spacing:-.025em;margin-bottom:1.1rem}
+h2 em{font-style:italic;color:var(--text2)}
+.section-sub{font-size:.95rem;color:var(--text2);max-width:460px;line-height:1.75;margin-bottom:3.5rem;font-weight:300}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.6rem;transition:border-color .2s}
+.feature-card:hover{border-color:var(--border2)}
+.feature-icon{width:40px;height:40px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:1.1rem}
+.feature-title{font-size:.9rem;font-weight:500;margin-bottom:.45rem;color:var(--text)}
+.feature-desc{font-size:.82rem;color:var(--text2);line-height:1.7;font-weight:300}
+
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.step-num{font-family:'Fraunces',serif;font-size:2.5rem;font-weight:300;color:var(--bg3);line-height:1;margin-bottom:.9rem;-webkit-text-stroke:1px var(--border2)}
+.step-title{font-size:.92rem;font-weight:500;margin-bottom:.45rem}
+.step-desc{font-size:.82rem;color:var(--text2);line-height:1.7;font-weight:300}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;align-items:start}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative;transition:border-color .2s}
+.price-card:hover{border-color:var(--border2)}
+.price-card.featured{border-color:rgba(232,149,58,.3)}
+.popular-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-size:.67rem;font-weight:600;padding:.22rem .7rem;border-radius:999px;white-space:nowrap;letter-spacing:.05em;text-transform:uppercase}
+.plan-name{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:.9rem}
+.plan-price{display:flex;align-items:baseline;gap:.2rem;margin-bottom:.3rem}
+.price-sym{font-size:1.1rem;color:var(--text2);font-weight:300}
+.price-amount{font-family:'Fraunces',serif;font-size:2.8rem;font-weight:300;letter-spacing:-.03em;line-height:1}
+.price-period{font-size:.76rem;color:var(--text3);margin-bottom:1.4rem}
+.plan-tagline{font-size:.8rem;color:var(--text2);margin-bottom:1.6rem;line-height:1.6;font-weight:300;min-height:2.4rem}
+.plan-features{list-style:none;margin-bottom:1.75rem;display:flex;flex-direction:column;gap:.55rem}
+.plan-features li{font-size:.8rem;color:var(--text2);display:flex;align-items:center;gap:.55rem;font-weight:300}
+.plan-features li::before{content:'—';color:var(--accent);flex-shrink:0}
+.btn-plan{width:100%;padding:.7rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;border-radius:7px;cursor:pointer;border:1px solid var(--border2);background:none;color:var(--text);transition:background .2s,border-color .2s}
+.btn-plan:hover{background:var(--bg3);border-color:var(--border2)}
+.btn-plan.accent-btn{background:var(--accent);border-color:var(--accent);color:#000}
+.btn-plan.accent-btn:hover{opacity:.9}
+
+/* CTA FINAL */
+.cta-section{text-align:center;padding:5rem 2rem 4rem;border-top:1px solid var(--border)}
+.cta-section h2{margin-bottom:1rem}
+.cta-note{font-size:.83rem;color:var(--text2);margin-bottom:2.5rem;font-weight:300}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto}
+.footer-note{font-size:.76rem;color:var(--text3)}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  nav{padding:.85rem 1rem}
+  .hero{padding:5.5rem 1rem 3.5rem}
+  .section{padding:3.5rem 1rem}
+  .hero-ctas{flex-direction:column;width:100%}
+  .btn-primary-lg,.btn-outline-lg{width:100%;justify-content:center}
+  h1{font-size:2.4rem}
+  footer{flex-direction:column;gap:.4rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="https://gre-nine.vercel.app/">
+    <div class="logo-icon">📁</div>
+    Resource Hub
+  </a>
+  <div class="nav-right">
+    <button class="btn-ghost" onclick="document.getElementById('precios').scrollIntoView({behavior:'smooth'})">Precios</button>
+    <a href="https://gre-nine.vercel.app/" style="text-decoration:none"><button class="btn-nav">Empezar gratis</button></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge"><span class="badge-dot"></span>Acceso anticipado disponible</div>
+  <h1>Encuentra cualquier<br>documento de tu empresa<br><em>en segundos</em></h1>
+  <p class="hero-sub">Resource Hub busca dentro del contenido real de tus archivos, no solo por nombre. Como un Google privado para toda tu empresa.</p>
+  <div class="hero-ctas">
+    <a href="https://gre-nine.vercel.app/" style="text-decoration:none"><button class="btn-primary-lg">Probar gratis 14 días →</button></a>
+    <button class="btn-outline-lg" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">Ver cómo funciona</button>
+  </div>
+  <p class="hero-note">Sin tarjeta de crédito · Cancela cuando quieras</p>
+
+  <div class="search-demo">
+    <div class="search-bar">
+      <span style="font-size:1rem;color:var(--text3)">🔍</span>
+      <input value="margen bruto 2024" readonly placeholder="Busca en todos tus documentos…">
+      <span class="search-count">3 resultados</span>
+    </div>
+    <div class="results-list">
+      <div class="result-card">
+        <div class="result-top">
+          <span class="type-badge type-pdf">PDF</span>
+          <span class="result-title">Informe Financiero Q4 2024.pdf</span>
+        </div>
+        <div class="match-badges">
+          <span class="match-badge match-contenido">Contenido</span>
+        </div>
+        <p class="result-snippet">…El <mark>margen bruto</mark> registrado en el cuarto trimestre de <mark>2024</mark> alcanzó el 38,2%, superando el objetivo anual del 35%…</p>
+      </div>
+      <div class="result-card">
+        <div class="result-top">
+          <span class="type-badge type-sheet">Excel</span>
+          <span class="result-title">Proyecciones Financieras 2024–2025.xlsx</span>
+        </div>
+        <div class="match-badges">
+          <span class="match-badge match-nombre">Nombre</span>
+          <span class="match-badge match-contenido">Contenido</span>
+        </div>
+        <p class="result-snippet">…Escenario optimista: <mark>margen bruto</mark> del 41% para cierre de <mark>2024</mark>, asumiendo un crecimiento del 12% en la línea principal…</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<div class="section">
+  <p class="section-label">Funcionalidades</p>
+  <h2>Todo lo que necesita<br><em>un equipo real</em></h2>
+  <p class="section-sub">Subir, organizar, buscar y compartir documentos sin configuración técnica ni dependencia de IT.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <p class="feature-title">Búsqueda en profundidad</p>
+      <p class="feature-desc">Busca dentro del texto de PDFs, Word, Excel y más. Encuentra el documento aunque nadie lo haya nombrado bien.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📁</div>
+      <p class="feature-title">Subida de carpetas completas</p>
+      <p class="feature-desc">Arrastra y sube un directorio entero. La app extrae el texto de todos los archivos automáticamente.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <p class="feature-title">Control de acceso por roles</p>
+      <p class="feature-desc">Decide quién puede subir, editar o eliminar. Plantillas de permisos y gestión de usuarios desde el panel de administrador.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏢</div>
+      <p class="feature-title">Multi-empresa aislada</p>
+      <p class="feature-desc">Cada organización tiene su repositorio privado. Invita a nuevos miembros con un código de 8 caracteres.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👁️</div>
+      <p class="feature-title">Vista previa integrada</p>
+      <p class="feature-desc">Abre PDFs, Word, Excel y presentaciones sin salir de la app. Sin descargar nada.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⬇️</div>
+      <p class="feature-title">Descarga como ZIP</p>
+      <p class="feature-desc">Las carpetas completas se pueden descargar en un clic como archivo ZIP comprimido.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- HOW IT WORKS -->
+<div class="section" id="como-funciona">
+  <p class="section-label">Cómo funciona</p>
+  <h2>Listo en <em>tres pasos</em></h2>
+  <p class="section-sub">Sin instalación, sin configuración técnica. Empieza a subir documentos en menos de cinco minutos.</p>
+  <div class="steps-grid">
+    <div>
+      <div class="step-num">01</div>
+      <p class="step-title">Crea tu empresa</p>
+      <p class="step-desc">Regístrate con el nombre de tu empresa. Recibes un código para invitar a todo el equipo al instante.</p>
+    </div>
+    <div>
+      <div class="step-num">02</div>
+      <p class="step-title">Sube tus documentos</p>
+      <p class="step-desc">Arrastra archivos o carpetas enteras. PDFs, Word, Excel, presentaciones. El texto se extrae solo, automáticamente.</p>
+    </div>
+    <div>
+      <div class="step-num">03</div>
+      <p class="step-title">Busca lo que necesites</p>
+      <p class="step-desc">Escribe cualquier palabra. Encuentra resultados dentro del contenido real de tus documentos, con el fragmento exacto donde aparece.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<div class="section" id="precios">
+  <p class="section-label">Precios</p>
+  <h2>Simple y <em>transparente</em></h2>
+  <p class="section-sub">14 días de prueba en todos los planes. Sin tarjeta de crédito. Sin letra pequeña.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <p class="plan-name">Starter</p>
+      <div class="plan-price"><span class="price-sym">€</span><span class="price-amount">29</span></div>
+      <p class="price-period">al mes por organización</p>
+      <p class="plan-tagline">Para equipos pequeños que necesitan orden en sus documentos.</p>
+      <ul class="plan-features">
+        <li>Hasta 5 usuarios</li>
+        <li>5 GB de almacenamiento</li>
+        <li>Búsqueda en contenido</li>
+        <li>Todos los tipos de archivo</li>
+        <li>Soporte por email</li>
+      </ul>
+      <a href="https://gre-nine.vercel.app/" style="text-decoration:none;display:block"><button class="btn-plan">Empezar prueba gratuita</button></a>
+    </div>
+    <div class="price-card featured">
+      <div class="popular-badge">Más popular</div>
+      <p class="plan-name">Team</p>
+      <div class="plan-price"><span class="price-sym">€</span><span class="price-amount">59</span></div>
+      <p class="price-period">al mes por organización</p>
+      <p class="plan-tagline">Para equipos en crecimiento con alto volumen documental.</p>
+      <ul class="plan-features">
+        <li>Hasta 20 usuarios</li>
+        <li>20 GB de almacenamiento</li>
+        <li>Búsqueda en contenido</li>
+        <li>Gestión avanzada de roles</li>
+        <li>Subida de carpetas completas</li>
+        <li>Soporte prioritario</li>
+      </ul>
+      <a href="https://gre-nine.vercel.app/" style="text-decoration:none;display:block"><button class="btn-plan accent-btn">Empezar prueba gratuita</button></a>
+    </div>
+    <div class="price-card">
+      <p class="plan-name">Pro</p>
+      <div class="plan-price"><span class="price-sym">€</span><span class="price-amount">99</span></div>
+      <p class="price-period">al mes por organización</p>
+      <p class="plan-tagline">Para empresas consolidadas con equipos grandes y máximo volumen.</p>
+      <ul class="plan-features">
+        <li>Usuarios ilimitados</li>
+        <li>50 GB de almacenamiento</li>
+        <li>Todo lo del plan Team</li>
+        <li>Dominio personalizado</li>
+        <li>Soporte dedicado</li>
+      </ul>
+      <a href="https://gre-nine.vercel.app/" style="text-decoration:none;display:block"><button class="btn-plan">Empezar prueba gratuita</button></a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <p class="section-label" style="text-align:center">Para empezar</p>
+  <h2>Tu empresa merece<br><em>un buscador propio</em></h2>
+  <p class="cta-note">Empieza gratis · Sin tarjeta de crédito · Cancela cuando quieras</p>
+  <a href="https://gre-nine.vercel.app/" style="text-decoration:none"><button class="btn-primary-lg">Crear mi empresa gratis →</button></a>
+</div>
+
+<footer>
+  <a class="logo" href="https://gre-nine.vercel.app/">
+    <div class="logo-icon">📁</div>
+    Resource Hub
+  </a>
+  <p class="footer-note">© 2026 Resource Hub</p>
+</footer>
+
+</body>
+</html>
